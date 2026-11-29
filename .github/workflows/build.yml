@@ -45,6 +45,7 @@ jobs:
       - name: Ikonlari Yerlestir
         run: |
           if [ -f "ikon_512x512.png" ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
             for dir in android/app/src/main/res/mipmap-*; do
               cp ikon_512x512.png "$dir/ic_launcher.png" || true
               cp ikon_512x512.png "$dir/ic_launcher_round.png" || true
