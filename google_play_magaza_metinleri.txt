@@ -1,0 +1,71 @@
+======================================================================
+BİLMECE KUTUSU — GOOGLE PLAY MAĞAZA METİNLERİ VE KOPYA KÂĞIDI
+======================================================================
+
+1) UYGULAMA ADI (Maksimum 30 karakter | Kullanılan: 29 karakter)
+----------------------------------------------------------------------
+Bilmece Kutusu: Sesli Oyunlar
+
+2) KISA AÇIKLAMA (Maksimum 80 karakter | Kullanılan: 78 karakter)
+----------------------------------------------------------------------
+4-7 yaş için 300 sesli bilmece & Bil Bakalım! Reklamsız, internetsiz, güvenli.
+
+3) TAM AÇIKLAMA (Maksimum 4000 karakter | Kullanılan: 1708 karakter)
+----------------------------------------------------------------------
+🍁 Bilmece Kutusu ile çocuklar eğlenerek öğreniyor, merak duygusu büyüyor! 🌰
+
+Okuma yazma bilmeyen 4–7 yaş arası çocuklar için özel olarak tasarlanan Bilmece Kutusu; tamamen Türkçe sesli okuma özelliği, büyük resimli kartları ve ekransız Yolculuk Modu ile hem evde hem arabada en keyifli oyun arkadaşınız.
+
+🎯 NELER VAR?
+• 300 Özgün İçerik: 200 çocuk bilmecesi + 100 şaşırtıcı "Bil Bakalım!" sorusu.
+• 12 Zengin Temalı Paket: Hayvanlar Alemi, Hayvanların İlginç Sırları (50 soru), Dünya ve Bilim, Deniz Altı ve Dinozorlar, Mutfak ve Yiyecekler, Doğa ve Taşıtlar, Mevsimler, Vücudumuz, Okul-Oyun-Müzik, Ev Eşyaları ve Kıyafetler, Uzay ve Meslekler, Spor-Bahçe-Çiftlik.
+• Tamamen Sesli ve Resimli: Önce soru sıcak bir Türkçe sesle okunur, ardından 3 büyük resimli kart tek tek ışıklandırılarak seslendirilir. Okuma bilmeyen çocuklar bile tek başına rahatça oynar!
+• 🚗 Ekransız Yolculuk Modu: Uzun araba yolculuklarında ekranı karartın; uygulama bilmeceyi sorsun, 8 saniye eğlenceli geri sayım yapsın ve cevabı sesli açıklasın. Ailece oynamanın en güzel yolu!
+• 🏅 14 Hayvan Rozeti ve Kişisel Profil: Çocuğunuzun adını ve sevdiği hayvan avatarını seçin; her paket bitiminde yeni rozetler kazansın.
+
+🔒 EBEVEYNLER İÇİN %100 GÜVENLİ
+• Sıfır Reklam: Çocuğunuzun karşısına hiçbir reklam veya harici bağlantı çıkmaz.
+• İnternetsiz Çalışır: Uçakta, arabada, tatilde internet bağlantısı olmadan sorunsuz oynanır.
+• Veri Toplamaz: Mikrofon, kamera veya konum izni istemez; hiçbir kişisel bilgiyi dışarıya göndermez.
+• Ebeveyn Kilidi: Ayarlar bölümü çarpma sorusuyla korunur.
+
+Çocuğunuzun kelime dağarcığını, dikkatini ve dinleme becerisini reklamsız ve güvenli bir ortamda geliştirmek için Bilmece Kutusu'nu hemen keşfedin!
+
+======================================================================
+4) GOOGLE PLAY CONSOLE FORM CEVAPLARI (RET YEMEMEK İÇİN KOPYA KÂĞIDI)
+======================================================================
+
+• Kategori: Eğitim (Education) — Çocuk / Aile (Family)
+• Etiketler (Tags): Çocuklar, Eğitici, Bulmaca, Sesli, Çevrimdışı (En fazla 5 etiket)
+• Fiyatlandırma: Ücretli (Önerilen: 99,99 TL veya 149,99 TL tek seferlik — reklamsız tam sürüm)
+
+• Hedef Kitle (Target Audience):
+  - "5 yaş ve altı" ve "6–8 yaş" kutularını işaretle.
+  - "Çocuklara yönelik uygulama" = EVET.
+
+• Reklamlar (Ads):
+  - "Uygulamam reklam içeriyor" = HAYIR.
+
+• Veri Güvenliği (Data Safety):
+  - "Uygulamanız gerekli kullanıcı verisi türlerinden herhangi birini topluyor veya paylaşıyor mu?" = HAYIR.
+  (Mikrofon, konum, reklam kimliği, analitik SDK yok; sadece cihaz içi localStorage var.)
+
+• İçerik Derecelendirmesi (IARC Anketi):
+  - Kategori: Eğitim / Referans / Diğer
+  - Şiddet, korku, kumar, kullanıcı etkileşimi, konum paylaşımı, sohbet = Hepsine HAYIR.
+  (Sonuç: PEGI 3 / Herkes İçin Uygun çıkar.)
+
+• Uygulama Erişimi (App Access):
+  - "Tüm işlevler özel erişim olmadan kullanılabilir" seçeneğini işaretle.
+
+• İnceleme Ekibine Not (İsteğe bağlı ama faydalı):
+  "Uygulama tamamen çevrimdışı çalışır, reklam içermez, hiçbir kişisel veri toplamaz ve ayarlar ekranı çarpma sorulu ebeveyn kilidi ile korunmaktadır."
+
+======================================================================
+5) GİZLİLİK POLİTİKASI LİNKİNİ 2 DAKİKADA ÜCRETSİZ YAYINLAMA
+======================================================================
+1. gizlilik_politikasi.html dosyasını Not Defteri ile aç.
+2. İçindeki [E-POSTA_ADRESINIZ@GMAIL.COM] yazan iki yere kendi Gmail adresini yazıp kaydet.
+3. Tarayıcıdan https://app.netlify.com/drop adresine git (ücretsiz hesap aç).
+4. Bu dosyayı (bir klasörün içine adını index.html yaparak koyup) sayfaya sürükle-bırak.
+5. Sana verdiği https://....netlify.app linkini Google Play Console'daki "Gizlilik Politikası" kutusuna yapıştır!

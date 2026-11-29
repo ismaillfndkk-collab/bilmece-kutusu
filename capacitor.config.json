@@ -1,0 +1,8 @@
+{
+  "appId": "com.bilmecekutusu.app",
+  "appName": "Bilmece Kutusu",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

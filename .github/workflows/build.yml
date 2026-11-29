@@ -1,0 +1,88 @@
+name: Build Android Release AAB
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Android AAB Derleme ve Imzalama
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodu Cek
+        uses: actions/checkout@v4
+
+      - name: Node.js 20 Kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Java 17 Kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: 17
+
+      - name: Web Dizinini Hazirla
+        run: |
+          mkdir -p www
+          cp index.html www/
+          if [ -d "sesler" ]; then
+            cp -r sesler www/
+          fi
+
+      - name: Bagimliliklari Yukle
+        run: |
+          npm install
+
+      - name: Android Platformu Ekle ve Eslitle
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Ikonlari Yerlestir
+        run: |
+          if [ -f "ikon_512x512.png" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              cp ikon_512x512.png "$dir/ic_launcher.png" || true
+              cp ikon_512x512.png "$dir/ic_launcher_round.png" || true
+            done
+          fi
+
+      - name: Imzalama Anahtari (Keystore) Olustur
+        run: |
+          keytool -genkeypair -v \
+            -keystore bilmecekutusu.keystore \
+            -alias bilmecekutusu \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass "bilmece2026" \
+            -keypass "bilmece2026" \
+            -dname "CN=Bilmece Kutusu, OU=Mobil, O=Bilmece, L=Istanbul, ST=Istanbul, C=TR"
+
+      - name: Android App Bundle (.aab) Derle
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+
+      - name: AAB Paketini Imzala
+        run: |
+          UNSIGNED_AAB=$(find android/app/build/outputs/bundle/release/ -name "*.aab" | head -n 1)
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore bilmecekutusu.keystore \
+            -storepass "bilmece2026" \
+            -keypass "bilmece2026" \
+            "$UNSIGNED_AAB" bilmecekutusu
+          cp "$UNSIGNED_AAB" ./BilmeceKutusu-GooglePlay-Imzali.aab
+
+      - name: Google Play AAB Dosyasini Yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: BilmeceKutusu-GooglePlay-AAB
+          path: |
+            BilmeceKutusu-GooglePlay-Imzali.aab
+            bilmecekutusu.keystore

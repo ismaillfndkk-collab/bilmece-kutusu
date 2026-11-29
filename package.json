@@ -1,0 +1,16 @@
+{
+  "name": "bilmece-kutusu",
+  "version": "1.0.0",
+  "description": "Bilmece Kutusu - 300 Sesli Çocuk Bilmecesi",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Web ready'"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/android": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
