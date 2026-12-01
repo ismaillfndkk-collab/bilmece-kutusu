@@ -5,6 +5,10 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: read
+
 jobs:
   build:
     name: Android AAB Derleme ve Imzalama
@@ -53,17 +57,29 @@ jobs:
             done
           fi
 
-      - name: Imzalama Anahtari (Keystore) Olustur
+      - name: Dogru Imzalama Anahtarini (Keystore) Al
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          keytool -genkeypair -v \
-            -keystore bilmecekutusu.keystore \
-            -alias bilmecekutusu \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
-            -storepass "bilmece2026" \
-            -keypass "bilmece2026" \
-            -dname "CN=Bilmece Kutusu, OU=Mobil, O=Bilmece, L=Istanbul, ST=Istanbul, C=TR"
+          TARGET_SHA1="F7:B3:15:D0:0F:2F:CC:23:C4:3B:47:D5:B0:6F:F6:24:34:6D:46:B8"
+          for ART_ID in 15460205778 15389326353 15304912763; do
+            echo "Checking artifact $ART_ID..."
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              -o art.zip "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/$ART_ID/zip" || continue
+            unzip -o art.zip bilmecekutusu.keystore -d tmp_ks || continue
+            SHA1=$(keytool -list -v -keystore tmp_ks/bilmecekutusu.keystore -storepass "bilmece2026" | grep "SHA1:" | head -n 1 | awk '{print $2}')
+            echo "Artifact $ART_ID SHA1: $SHA1"
+            if [ "$SHA1" = "$TARGET_SHA1" ]; then
+              cp tmp_ks/bilmecekutusu.keystore ./bilmecekutusu.keystore
+              echo "Matched target keystore!"
+              break
+            fi
+          done
+          rm -rf art.zip tmp_ks
+          if [ ! -f "./bilmecekutusu.keystore" ]; then
+            echo "ERROR: Target keystore ($TARGET_SHA1) not found!"
+            exit 1
+          fi
 
       - name: Android App Bundle (.aab) Derle
         run: |
