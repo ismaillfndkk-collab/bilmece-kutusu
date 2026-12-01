@@ -14,16 +14,16 @@ jobs:
       - name: Kodu Cek
         uses: actions/checkout@v4
 
-      - name: Node.js 20 Kur
+      - name: Node.js 22 Kur
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: Java 17 Kur
+      - name: Java 21 Kur
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: 17
+          java-version: 21
 
       - name: Web Dizinini Hazirla
         run: |
@@ -41,6 +41,7 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+          cat android/variables.gradle
 
       - name: Ikonlari Yerlestir
         run: |
